@@ -2,6 +2,7 @@ const vscode = require('vscode');
 
 const WPM = 180;
 const SEC_PER_IMAGE = 5;
+const TARGET_COLUMN = 95;
 
 let widgetDecorationType;
 
@@ -67,21 +68,24 @@ function updateWidget() {
         ? `${minutes} мин ${seconds.toString().padStart(2, '0')} сек`
         : `${seconds} сек`;
 
-    const badgeText = ` ⏱ ~${timeText} · ${wordCount} сл. · ${totalImages} изобр. `;
+    const badgeText = ` ⏱ ~${timeText} `;
 
     const targetLine = Math.max(topVisibleLine, bottomVisibleLine - 2);
+    const lineText = document.lineAt(targetLine).text;
     const lineEndPos = document.lineAt(targetLine).range.end;
+
+    const offsetChars = Math.max(4, TARGET_COLUMN - lineText.length);
 
     const decoration = {
         range: new vscode.Range(lineEndPos, lineEndPos),
         renderOptions: {
             after: {
                 contentText: badgeText,
-                margin: '0 0 0 24px',
+                margin: `0 0 0 ${offsetChars}ch`,
                 backgroundColor: '#2d2d30',
-                color: '#ffffff',
-                border: '1px solid #555555',
-                textDecoration: 'none; border-radius: 5px; padding: 2px 6px;'
+                color: '#e0e0e0',
+                border: '1px solid #454545',
+                textDecoration: 'none; border-radius: 5px; padding: 2px 8px;'
             }
         }
     };

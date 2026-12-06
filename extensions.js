@@ -15,7 +15,7 @@ function activate(context) {
         widgetDecorationType
     );
 
-    updateWidget();
+    setTimeout(updateWidget, 300);
 }
 
 function updateWidget() {
@@ -75,11 +75,11 @@ function updateWidget() {
         renderOptions: {
             after: {
                 contentText: badgeText,
-                textDecoration: '; position: absolute; right: 120px; pointer-events: none;',
-                padding: '3px 10px',
-                backgroundColor: 'rgba(45, 45, 50, 0.9)',
+                margin: '0 0 0 32px',
+                padding: '2px 10px',
+                backgroundColor: '#2d2d30',
                 color: '#ffffff',
-                border: '1px solid rgba(255, 255, 255, 0.2)',
+                border: '1px solid #555555',
                 borderRadius: '6px'
             }
         }

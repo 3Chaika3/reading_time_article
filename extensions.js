@@ -52,6 +52,11 @@ function updateWidget() {
     const wordsMatch = cleanText.match(/[a-zA-Zа-яА-ЯёЁ0-9_-]+/g);
     const wordCount = wordsMatch ? wordsMatch.length : 0;
 
+    if (wordCount === 0 && totalImages === 0) {
+        editor.setDecorations(widgetDecorationType, []);
+        return;
+    }
+
     const totalSeconds = Math.ceil((wordCount / WPM) * 60 + totalImages * SEC_PER_IMAGE);
     const minutes = Math.floor(totalSeconds / 60);
     const seconds = totalSeconds % 60;
@@ -60,9 +65,9 @@ function updateWidget() {
         ? `${minutes} мин ${seconds.toString().padStart(2, '0')} сек`
         : `${seconds} сек`;
 
-    const badgeText = `⏱ Осталось: ~${timeText} (${wordCount} сл., ${totalImages} изобр.)`;
+    const badgeText = `⏱ ~${timeText} · ${wordCount} сл. · ${totalImages} изобр.`;
 
-    const targetLine = Math.max(topVisibleLine, bottomVisibleLine - 1);
+    const targetLine = Math.max(topVisibleLine, bottomVisibleLine - 2);
     const lineEndPos = document.lineAt(targetLine).range.end;
 
     const decoration = {
@@ -70,13 +75,12 @@ function updateWidget() {
         renderOptions: {
             after: {
                 contentText: badgeText,
-                textDecoration: '; position: fixed; right: 40px; z-index: 100; pointer-events: none;',
-                padding: '4px 12px',
-                backgroundColor: 'rgba(30, 30, 35, 0.92)',
-                color: '#e0e0e0',
-                border: '1px solid rgba(255, 255, 255, 0.15)',
-                borderRadius: '6px',
-                fontWeight: '500'
+                textDecoration: '; position: absolute; right: 120px; pointer-events: none;',
+                padding: '3px 10px',
+                backgroundColor: 'rgba(45, 45, 50, 0.9)',
+                color: '#ffffff',
+                border: '1px solid rgba(255, 255, 255, 0.2)',
+                borderRadius: '6px'
             }
         }
     };

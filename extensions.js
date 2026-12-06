@@ -6,7 +6,9 @@ const SEC_PER_IMAGE = 5;
 let widgetDecorationType;
 
 function activate(context) {
-    widgetDecorationType = vscode.window.createTextEditorDecorationType({});
+    widgetDecorationType = vscode.window.createTextEditorDecorationType({
+        isWholeLine: false
+    });
 
     context.subscriptions.push(
         vscode.window.onDidChangeActiveTextEditor(updateWidget),
@@ -15,7 +17,7 @@ function activate(context) {
         widgetDecorationType
     );
 
-    setTimeout(updateWidget, 300);
+    updateWidget();
 }
 
 function updateWidget() {
@@ -65,7 +67,7 @@ function updateWidget() {
         ? `${minutes} мин ${seconds.toString().padStart(2, '0')} сек`
         : `${seconds} сек`;
 
-    const badgeText = `⏱ ~${timeText} · ${wordCount} сл. · ${totalImages} изобр.`;
+    const badgeText = ` ⏱ ~${timeText} · ${wordCount} сл. · ${totalImages} изобр. `;
 
     const targetLine = Math.max(topVisibleLine, bottomVisibleLine - 2);
     const lineEndPos = document.lineAt(targetLine).range.end;
@@ -75,12 +77,11 @@ function updateWidget() {
         renderOptions: {
             after: {
                 contentText: badgeText,
-                margin: '0 0 0 32px',
-                padding: '2px 10px',
+                margin: '0 0 0 24px',
                 backgroundColor: '#2d2d30',
                 color: '#ffffff',
                 border: '1px solid #555555',
-                borderRadius: '6px'
+                textDecoration: 'none; border-radius: 5px; padding: 2px 6px;'
             }
         }
     };
